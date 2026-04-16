@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<meta name="theme-color" content="#1a3c5e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="BD Tax Calc">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="application-name" content="BD Tax Calculator">
+<meta name="description" content="Free Bangladesh Individual Income Tax Calculator — Income Tax Act 2023 & Finance Ordinance 2025. By Md. Zahidul Islam">
+<meta name="keywords" content="Bangladesh tax calculator, income tax BD, NBR tax, Md. Zahidul Islam">
+<meta property="og:title" content="Bangladesh Income Tax Calculator | Md. Zahidul Islam">
+<meta property="og:description" content="Calculate your Bangladesh individual income tax instantly. Based on Income Tax Act 2023 & Finance Ordinance 2025.">
+<meta property="og:url" content="https://www.nbr.com.bd">
+<meta property="og:type" content="website">
+<title>Bangladesh Income Tax Calculator | Md. Zahidul Islam </title>
+<style>
+:root{
+  --primary:#1a3c5e;
+  --accent:#2e6da4;
+  --green:#1a7a4a;
+  --red:#c0392b;
+  --bg:#f4f6f9;
+  --card:#fff;
+  --border:#e0e7ef;
+  --text:#1a1a2e;
+  --muted:#6b7c93;
+  --input-bg:#fafbfd;
+  --tag-bg:#dbeafe;
+  --tag-color:#1e40af;
+  --toggle-bg:#f0f4f8;
+  --bar1:#5bc090;
+  --bar2:#e05c5c;
+  --bar3:#3a7bd5;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{font-size:16px;scroll-behavior:smooth}
+body{font-family:'Segoe UI',system-ui,-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;-webkit-font-smoothing:antialiased}
+
+/* HEADER */
+.header{background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff;padding:18px 16px 14px;text-align:center}
+.header h1{font-size:clamp(17px,4vw,22px);font-weight:700;letter-spacing:.3px}
+.header p{font-size:clamp(11px,3vw,13px);opacity:.85;margin-top:4px}
+.logo-row{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:6px}
+.logo-circle{width:42px;height:42px;background:rgba(255,255,255,.2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px}
+
+/* LAYOUT */
+.container{max-width:960px;margin:0 auto;padding:16px 12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}}
+
+/* CARDS */
+.card{background:var(--card);border-radius:14px;padding:18px;border:1px solid var(--border);box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.card h2{font-size:14px;font-weight:700;color:var(--primary);margin-bottom:14px;padding-bottom:8px;border-bottom:2px solid #e8f0fb;text-transform:uppercase;letter-spacing:.5px}
+
+/* FORM */
+.form-group{margin-bottom:13px}
+label{display:block;font-size:13px;color:#444;margin-bottom:5px;font-weight:500}
+select,input[type=number]{
+  width:100%;padding:11px 12px;
+  border:1.5px solid #cdd5e0;border-radius:10px;
+  font-size:14px;color:var(--text);background:var(--input-bg);
+  transition:border .2s,box-shadow .2s;
+  -webkit-appearance:none;appearance:none;
+  min-height:44px; /* iOS touch target */
+}
+select:focus,input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(46,109,164,.12)}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23555' d='M6 8L0 0h12z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:32px}
+
+/* TOGGLE */
+.toggle-group{display:flex;background:var(--toggle-bg);border-radius:10px;padding:3px;margin-bottom:14px;gap:3px}
+.toggle-btn{
+  flex:1;padding:9px 8px;border:none;background:transparent;
+  border-radius:8px;font-size:13px;cursor:pointer;color:#555;
+  transition:all .2s;min-height:40px;font-weight:500;
+  -webkit-appearance:none;
+}
+.toggle-btn.active{background:#fff;color:var(--primary);font-weight:700;box-shadow:0 1px 5px rgba(0,0,0,.13)}
+
+/* BUTTONS */
+.calc-btn{
+  width:100%;padding:14px;background:var(--primary);color:#fff;
+  border:none;border-radius:12px;font-size:15px;font-weight:700;
+  cursor:pointer;margin-top:8px;transition:background .2s,transform .1s;
+  min-height:50px;-webkit-appearance:none;letter-spacing:.3px;
+}
+.calc-btn:hover{background:var(--accent)}
+.calc-btn:active{transform:scale(.98)}
+.reset-btn{
+  width:100%;padding:10px;background:transparent;color:#888;
+  border:1.5px solid #dde3eb;border-radius:10px;font-size:13px;
+  cursor:pointer;margin-top:8px;min-height:42px;-webkit-appearance:none;
+}
+.reset-btn:active{background:#f4f6f9}
+
+/* RESULTS */
+.results-hidden{display:none}
+.summary-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+@media(max-width:420px){.summary-grid{grid-template-columns:1fr 1fr;}.summary-grid .stat-card:last-child{grid-column:span 2}}
+.stat-card{background:#f4f8fd;border-radius:12px;padding:12px 8px;text-align:center}
+.stat-label{font-size:10px;color:var(--muted);margin-bottom:4px;text-transform:uppercase;letter-spacing:.5px;font-weight:600}
+.stat-val{font-size:clamp(16px,4vw,20px);font-weight:800;color:var(--primary)}
+.stat-val.green{color:var(--green)}
+.stat-val.red{color:var(--red)}
+
+/* TABLE */
+.slab-table{width:100%;border-collapse:collapse;font-size:12.5px}
+.slab-table th{background:var(--primary);color:#fff;padding:8px 10px;text-align:left;font-weight:600;font-size:12px}
+.slab-table th:last-child,.slab-table td:last-child{text-align:right}
+.slab-table td{padding:8px 10px;border-bottom:1px solid #eef2f8}
+.slab-table tr:last-child td{border-bottom:none;font-weight:700;background:#f0f7ff}
+.slab-table tr:hover td{background:#f7f9fd}
+.badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:20px;font-weight:600;background:var(--tag-bg);color:var(--tag-color)}
+
+/* BAR CHART */
+.bar-wrap{margin-top:14px}
+.bar-row{display:flex;align-items:center;margin-bottom:9px;gap:8px}
+.bar-label{font-size:11.5px;color:#555;width:105px;flex-shrink:0;font-weight:500}
+.bar-track{flex:1;background:#e8eef5;border-radius:20px;height:16px;overflow:hidden}
+.bar-fill{height:100%;border-radius:20px;transition:width .7s ease}
+.bar-pct{font-size:12px;color:#555;width:36px;text-align:right;flex-shrink:0;font-weight:600}
+
+/* NOTE */
+noteBox.innerHTML = `
+  Total Income: <strong>${fmt(totalIncome)}</strong><br>
+  Less: Min(1/3 or 500,000): <strong>${fmt(deduction)}</strong><br>
+  <strong>Taxable Income: ${fmt(income)}</strong><br><br>
+  Effective tax rate: <strong>${effRate}%</strong> &nbsp;|&nbsp; 
+  Monthly equivalent: <strong>${monthlyTax}</strong>
+` + (minNote ? '<br><br>' + minNote : '');
+/* MISC */
+.print-btn{padding:9px 14px;background:#f0f4f8;border:1.5px solid #cdd5e0;border-radius:9px;font-size:13px;cursor:pointer;color:var(--primary);font-weight:600;min-height:40px}
+.print-btn:hover{background:#e0e9f5}
+.section-title{font-size:12px;font-weight:700;color:var(--primary);margin:14px 0 6px;text-transform:uppercase;letter-spacing:.6px}
+.sub-note{font-size:11.5px;color:#999;margin-top:4px;line-height:1.5}
+.top-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px}
+.ay-badge{font-size:12px;background:#e8f0fb;color:var(--accent);padding:4px 10px;border-radius:20px;font-weight:600}
+.divider{border:none;border-top:1px solid #eef2f8;margin:14px 0}
+
+/* FOOTER */
+.footer{text-align:center;margin:18px 0 24px;font-size:12px;color:#aaa;line-height:2}
+.footer .brand{color:var(--primary);font-weight:700}
+.footer a{color:var(--accent);text-decoration:none}
+
+/* PRINT */
+@media print{
+  body{background:#fff}
+  .card{box-shadow:none!important;border:1px solid #ccc!important}
+  .calc-btn,.reset-btn,.print-btn{display:none!important}
+  .header{background:var(--primary)!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .results-hidden{display:block!important}
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-thumb{background:#cdd5e0;border-radius:10px}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="logo-row">
+    <div class="logo-circle">&#127189;</div>
+    <div>
+      <div style="font-size:11px;opacity:.75;letter-spacing:1px;text-transform:uppercase">Md. Zahidul Islam</div>
+      <h1>Bangladesh Income Tax Calculator</h1>
+    </div>
+  </div>
+  <p>Individual Tax &nbsp;|&nbsp; Income Tax Act 2023 &amp; Finance Ordinance 2025</p>
+</div>
+
+<div class="container">
+  <div class="grid">
+
+    <!-- ░░ INPUT PANEL ░░ -->
+    <div class="card">
+      <h2>&#128203; Your Tax Details</h2>
+
+      <div class="form-group">
+        <label>Assessment Year</label>
+        <div class="toggle-group" id="ay-toggle">
+          <button class="toggle-btn active" onclick="setAY('2025-26',this)">AY 2025-26</button>
+          <button class="toggle-btn" onclick="setAY('2026-27',this)">AY 2026-27</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Taxpayer Category</label>
+        <select id="category">
+          <option value="general">General Taxpayer</option>
+          <option value="women">Women / Senior Citizen (65+)</option>
+          <option value="disabled">Person with Disability / Third Gender</option>
+          <option value="fighter">Gazetted War-Wounded Freedom Fighter</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Income Frequency</label>
+        <div class="toggle-group" id="freq-toggle">
+          <button class="toggle-btn active" onclick="setFreq('annual',this)">Annual</button>
+          <button class="toggle-btn" onclick="setFreq('monthly',this)">Monthly</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Gross Income (BDT) <span id="freq-label" style="color:#999;font-weight:400;font-size:12px">— per year</span></label>
+        <input type="number" id="income" placeholder="e.g. 1,200,000" min="0" step="1000" inputmode="numeric">
+      </div>
+
+      <div class="section-title">&#128200; Investment Rebate</div>
+      <div class="form-group">
+        <label>Eligible Investments / Savings (BDT)</label>
+        <input type="number" id="investment" placeholder="e.g. 150,000" min="0" inputmode="numeric">
+        <div class="sub-note">15% rebate on eligible savings (savings cert., DPS, stocks). Max rebate: BDT 10,00,000.</div>
+      </div>
+
+      <div class="section-title">&#127968; Net Worth Surcharge</div>
+      <div class="form-group">
+        <label>Total Net Assets (BDT)</label>
+        <select id="networth">
+          <option value="0">Below 4 Crore — no surcharge</option>
+          <option value="10">10 to 20 Crore — 10% surcharge</option>
+          <option value="20">20 to 50 Crore — 20% surcharge</option>
+          <option value="50">Above 50 Crore — 35% surcharge</option>
+        </select>
+      </div>
+
+      <div class="section-title">&#128205; Location (Minimum Tax)</div>
+      <div class="form-group">
+        <select id="location">
+          <option value="dhaka">Dhaka / Chittagong City Corporation (BDT 5,000)</option>
+          <option value="other_city">Other City Corporation (BDT 4,000)</option>
+          <option value="district">District Town / Pourashava (BDT 3,000)</option>
+          <option value="rural">Rural / Other Area (BDT 2,000)</option>
+        </select>
+      </div>
+
+      <button class="calc-btn" onclick="calculate()">&#9654; Calculate My Tax</button>
+      <button class="reset-btn" onclick="resetForm()">&#8635; Reset</button>
+    </div>
+
+    <!-- ░░ RESULTS PANEL ░░ -->
+    <div id="results" class="card results-hidden">
+      <div class="top-bar">
+        <h2 style="margin:0;border:none;padding:0">&#128196; Tax Summary</h2>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <span class="ay-badge" id="result-ay">AY 2025-26</span>
+          <button class="print-btn" onclick="window.print()">&#128438; Print</button>
+        </div>
+      </div>
+
+      <div class="summary-grid">
+        <div class="stat-card">
+          <div class="stat-label">Gross Income</div>
+          <div class="stat-val" id="r-gross">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Total Tax Due</div>
+          <div class="stat-val red" id="r-tax">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Net Take-Home</div>
+          <div class="stat-val green" id="r-net">—</div>
+        </div>
+      </div>
+
+      <div id="bar-section"></div>
+      <hr class="divider">
+
+      <div style="font-size:13px;font-weight:700;color:var(--primary);margin-bottom:8px">Slab-wise Breakdown</div>
+      <div style="overflow-x:auto">
+        <table class="slab-table">
+          <thead><tr><th>Income Range (BDT)</th><th>Rate</th><th>Tax (BDT)</th></tr></thead>
+          <tbody id="slab-body"></tbody>
+        </table>
+      </div>
+
+      <div id="rebate-section" style="display:none;margin-top:14px">
+        <div style="font-size:13px;font-weight:700;color:var(--primary);margin-bottom:6px">Investment Rebate Detail</div>
+        <div style="overflow-x:auto"><table class="slab-table"><tbody id="rebate-body"></tbody></table></div>
+      </div>
+
+      <div id="surcharge-section" style="display:none;margin-top:14px">
+        <div style="font-size:13px;font-weight:700;color:var(--primary);margin-bottom:6px">Net Worth Surcharge</div>
+        <div style="overflow-x:auto"><table class="slab-table"><tbody id="surcharge-body"></tbody></table></div>
+      </div>
+
+      <div id="note-box" class="note-box" style="display:none"></div>
+    </div>
+
+  </div><!-- /grid -->
+
+  <div class="footer">
+    Based on <strong>Income Tax Act 2023</strong> &amp; <strong>Finance Ordinance 2025</strong> (Bangladesh NBR)
+    &nbsp;|&nbsp; For informational purposes only — consult a tax professional for official filings.<br>
+    <span class="brand">Made by: Md. Zahidul Islam </span>
+    &nbsp;|&nbsp;
+    <span class="brand">&copy; Income Tax Calculator By Zahid </span> &mdash; Sole Right of Ownership. All rights reserved.<br>
+    <a href="https://nbr.gov.bd/" target="_blank" rel="noopener">https://nbr.gov.bd/</a>
+  </div>
+</div>
+
+<script>
+var ay='2025-26', freq='annual';
+
+var slabs={
+  '2025-26':{
+    general:350000,women:400000,disabled:475000,fighter:500000,
+    brackets:[
+      {limit:100000,rate:.05},{limit:400000,rate:.10},{limit:500000,rate:.15},
+      {limit:500000,rate:.20},{limit:2000000,rate:.25},{limit:Infinity,rate:.30}
+    ]
+  },
+  '2026-27':{
+    general:375000,women:425000,disabled:500000,fighter:525000,
+    brackets:[
+      {limit:300000,rate:.10},{limit:400000,rate:.15},{limit:500000,rate:.20},
+      {limit:2000000,rate:.25},{limit:Infinity,rate:.30}
+    ]
+  }
+};
+var minTax={dhaka:5000,other_city:4000,district:3000,rural:2000};
+var surchargeRates={'0':0,'10':.10,'20':.20,'50':.35};
+
+  function setAY(v,btn){
+    ay=v;
+    document.getElementById('ay-toggle').querySelectorAll('.toggle-btn').forEach(function(b){b.classList.remove('active')});
+    btn.classList.add('active');
+  }
+function setFreq(v,btn){
+  freq=v;
+  document.getElementById('freq-toggle').querySelectorAll('.toggle-btn').forEach(function(b){b.classList.remove('active')});
+  btn.classList.add('active');
+  document.getElementById('freq-label').textContent=v==='annual'?'— per year':'— per month';
+}
+
+function fmt(n){return'\u09F3'+Math.round(n).toLocaleString('en-IN')}
+function fmtS(n){
+  if(n>=10000000)return'\u09F3'+(n/10000000).toFixed(2)+' Cr';
+  if(n>=100000)return'\u09F3'+(n/100000).toFixed(2)+' L';
+  return fmt(n);
+}
+
+function calculate(){
+  var income=parseFloat(document.getElementById('income').value)||0;
+  if(freq==='monthly')income*=12;
+  var cat=document.getElementById('category').value;
+  var invest=parseFloat(document.getElementById('investment').value)||0;
+  var nwKey=document.getElementById('networth').value;
+  var loc=document.getElementById('location').value;
+
+  var cfg=slabs[ay];
+  var free=cfg[cat];
+  var taxable=Math.max(0,income-free);
+  var rem=taxable,totalTax=0,rows=[],start=free;
+
+  for(var i=0;i<cfg.brackets.length;i++){
+    var b=cfg.brackets[i];
+    if(rem<=0)break;
+    var amt=b.limit===Infinity?rem:Math.min(rem,b.limit);
+    var tax=amt*b.rate;
+    var end=b.limit===Infinity?start+amt:start+b.limit;
+    rows.push({range:fmt(start)+' \u2013 '+(b.limit===Infinity?'above':fmt(end)),rate:(b.rate*100).toFixed(0)+'%',tax:tax});
+    totalTax+=tax;rem-=amt;
+    start=b.limit===Infinity?end:start+b.limit;
+  }
+  rows.unshift({range:'0 \u2013 '+fmt(free),rate:'0%',tax:0});
+  var grossTax=totalTax;
+
+  var eligInvest=Math.min(invest,income*0.25,10000000);
+  var rebate=income>0?Math.min(eligInvest*.15,1000000):0;
+  totalTax=Math.max(0,totalTax-rebate);
+
+  var minT=minTax[loc],minNote='';
+  if(income>0&&taxable>0&&totalTax<minT){
+    minNote='Minimum tax of '+fmt(minT)+' applies for this location (your computed tax was '+fmt(totalTax)+', adjusted to minimum).';
+    totalTax=minT;
+  }
+
+  var sr=surchargeRates[nwKey]||0;
+  var surcharge=totalTax*sr;
+  var finalTax=totalTax+surcharge;
+  var net=income-finalTax;
+
+  // Render summary
+  var res=document.getElementById('results');
+  res.classList.remove('results-hidden');
+  document.getElementById('result-ay').textContent='AY '+ay;
+  document.getElementById('r-gross').textContent=fmtS(income);
+  document.getElementById('r-tax').textContent=fmtS(finalTax);
+  document.getElementById('r-net').textContent=fmtS(net);
+
+  // Slab table
+  var tb=document.getElementById('slab-body');
+  tb.innerHTML='';
+  rows.forEach(function(r){
+    var tr=document.createElement('tr');
+    tr.innerHTML='<td>'+r.range+'</td><td><span class="badge">'+r.rate+'</span></td><td>'+fmt(r.tax)+'</td>';
+    tb.appendChild(tr);
+  });
+  var tot=document.createElement('tr');
+  tot.innerHTML='<td colspan="2">Gross Tax (before rebate)</td><td>'+fmt(grossTax)+'</td>';
+  tb.appendChild(tot);
+
+  // Rebate
+  var rs=document.getElementById('rebate-section');
+  if(invest>0){
+    rs.style.display='block';
+    document.getElementById('rebate-body').innerHTML=
+      '<tr><td>Eligible Investment</td><td></td><td>'+fmt(eligInvest)+'</td></tr>'+
+      '<tr><td>Rebate Rate</td><td></td><td>15%</td></tr>'+
+      '<tr><td><strong>Investment Rebate</strong></td><td></td><td><strong>&minus;'+fmt(rebate)+'</strong></td></tr>'+
+      '<tr><td><strong>Tax After Rebate</strong></td><td></td><td><strong>'+fmt(totalTax)+'</strong></td></tr>';
+  }else rs.style.display='none';
+
+  // Surcharge
+  var ss=document.getElementById('surcharge-section');
+  if(surcharge>0){
+    ss.style.display='block';
+    document.getElementById('surcharge-body').innerHTML=
+      '<tr><td>Tax after rebate</td><td></td><td>'+fmt(totalTax)+'</td></tr>'+
+      '<tr><td>Surcharge Rate</td><td></td><td>'+(sr*100).toFixed(0)+'%</td></tr>'+
+      '<tr><td><strong>Surcharge</strong></td><td></td><td><strong>'+fmt(surcharge)+'</strong></td></tr>'+
+      '<tr><td><strong>Final Tax</strong></td><td></td><td><strong>'+fmt(finalTax)+'</strong></td></tr>';
+  }else ss.style.display='none';
+
+  // Note
+  var effR=income>0?((finalTax/income)*100).toFixed(2):0;
+  var mo=income>0?fmt(finalTax/12)+'/month':'—';
+  var nb=document.getElementById('note-box');
+  nb.style.display='block';
+  nb.innerHTML='Effective tax rate: <strong>'+effR+'%</strong> &nbsp;|&nbsp; Monthly equivalent: <strong>'+mo+'</strong>'+(minNote?'<br><br>'+minNote:'');
+
+  // Bar
+  var g=income||1;
+  var tPct=Math.min(Math.round((finalTax/g)*100),100);
+  var fPct=Math.min(Math.round((Math.min(income,free)/g)*100),100);
+  var nPct=Math.max(0,100-tPct);
+  document.getElementById('bar-section').innerHTML=
+    '<div style="font-size:13px;font-weight:700;color:var(--primary);margin-bottom:10px">Income Breakdown</div>'+
+    bar('Tax-free portion',fPct,'var(--bar1)')+
+    bar('Tax payable',tPct,'var(--bar2)')+
+    bar('Net take-home',nPct,'var(--bar3)');
+
+  res.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function bar(label,pct,color){
+  return '<div class="bar-row"><span class="bar-label">'+label+'</span>'+
+    '<div class="bar-track"><div class="bar-fill" style="width:'+pct+'%;background:'+color+'"></div></div>'+
+    '<span class="bar-pct">'+pct+'%</span></div>';
+}
+
+function resetForm(){
+  ['income','investment'].forEach(function(id){document.getElementById(id).value=''});
+  document.getElementById('category').value='general';
+  document.getElementById('networth').value='0';
+  document.getElementById('location').value='dhaka';
+  document.getElementById('results').classList.add('results-hidden');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
